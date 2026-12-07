@@ -1,0 +1,150 @@
+@import 'tailwindcss';
+
+/*
+ * Colour roles. Components are written against these names, so light and dark are
+ * swapped here and nowhere else. The three "series" colours and the status colours
+ * were checked for colour-blind separation and contrast on both surfaces.
+ */
+:root {
+  color-scheme: light;
+  --bg: #f4f5f7;
+  --surface: #ffffff;
+  --raised: #f1f2f5;
+  --line: #e4e6eb;
+  --line-strong: #cfd2d9;
+  --ink: #191919;
+  --ink-2: #666666;
+
+  --accent: #6a4ce2;
+  --accent-solid: #6a4ce2;
+  --accent-hover: #5b3dd3;
+  --accent-soft: #e6e1fa;
+  --switch-off: #c5c8d0;
+
+  /* Awake meter: fill plus a lighter step of the same hue for its track. */
+  --awake: #6a4ce2;
+  --awake-track: #e6e1fa;
+
+  /* Activity parts. The colour follows the part, never its size. */
+  --series-active: #257de0;
+  --series-idle: #f47230;
+  --series-asleep: #00b894;
+
+  /* Reserved for state, always shown with an icon or a label. */
+  --status-good: #0aac23;
+  --status-warning: #fbb315;
+  --status-critical: #dc3c3d;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #0e0f12;
+    --surface: #17191e;
+    --raised: #1f2228;
+    --line: #2a2d35;
+    --line-strong: #3d414c;
+    --ink: #efefef;
+    --ink-2: #9c9c9c;
+
+    --accent: #a99bf5;
+    --accent-solid: #7458e8;
+    --accent-hover: #8369f0;
+    --accent-soft: #2d2852;
+    --switch-off: #454955;
+
+    --awake: #9887ef;
+    --awake-track: #2d2852;
+
+    --series-active: #338ced;
+    --series-idle: #e76624;
+    --series-asleep: #00a888;
+  }
+}
+
+@theme {
+  --font-sans: 'Segoe UI Variable Text', 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-accent: var(--accent);
+  --color-accent-solid: var(--accent-solid);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-switch-off: var(--switch-off);
+  --color-awake: var(--awake);
+  --color-awake-track: var(--awake-track);
+  --color-series-active: var(--series-active);
+  --color-series-idle: var(--series-idle);
+  --color-series-asleep: var(--series-asleep);
+  --color-good: var(--status-good);
+  --color-warning: var(--status-warning);
+  --color-critical: var(--status-critical);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    /* It is an app window, not a document: only form fields are selectable. */
+    user-select: none;
+  }
+
+  input,
+  textarea {
+    user-select: text;
+  }
+
+  button:not(:disabled),
+  [role='tab'],
+  label:has(input:not(:disabled)) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border: 4px solid transparent;
+    border-radius: 999px;
+    background: var(--line-strong);
+    background-clip: content-box;
+  }
+
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
