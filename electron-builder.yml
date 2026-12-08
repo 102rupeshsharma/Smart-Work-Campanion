@@ -18,6 +18,10 @@ files:
   - '!node_modules/koffi/{src,vendor,doc,lib}/**'
   - '!node_modules/koffi/{*.md,*.d.ts,indirect.js}'
 
+# The app has no auto-updater, so electron-builder should not add update metadata
+# (it would otherwise point at the git remote it finds).
+publish: null
+
 asar: true
 # koffi.node must sit outside the archive so Windows can load it.
 asarUnpack:

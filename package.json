@@ -1,8 +1,8 @@
 {
   "name": "smart-work-companion",
   "productName": "Smart Work Companion",
-  "version": "3.0.0",
-  "description": "A minimal Windows keep-awake app: START and STOP a session that stops Windows from sleeping on its own, using SetThreadExecutionState. Runs in the system tray.",
+  "version": "3.1.0",
+  "description": "A minimal Windows keep-awake app: START keeps the PC and screen on until STOP, using SetThreadExecutionState. Runs in the system tray.",
   "author": "Smart Work Companion",
   "license": "MIT",
   "private": true,

@@ -102,7 +102,6 @@ export class KeepAwakeSession {
       startedAt: this.startedAt,
       available: this.power.available,
       error: this.error,
-      systemSleepBlocked: this.power.systemSleepBlocked(),
       version: this.version
     };
   }

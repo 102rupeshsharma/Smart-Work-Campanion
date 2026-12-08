@@ -4,7 +4,7 @@
  */
 
 export interface KeepAwakeState {
-  /** True while this app holds ES_CONTINUOUS | ES_SYSTEM_REQUIRED. */
+  /** True while this app keeps the PC and the screen awake. */
   active: boolean;
   /** When the current session started (ms since the epoch), or null when stopped. */
   startedAt: number | null;
@@ -12,11 +12,6 @@ export interface KeepAwakeState {
   available: boolean;
   /** The most recent problem, cleared by the next successful start or stop. */
   error: string | null;
-  /**
-   * What Windows itself reports right now: true when *some* program (this one or
-   * another) is keeping the system awake, null when Windows could not be asked.
-   */
-  systemSleepBlocked: boolean | null;
   version: string;
 }
 

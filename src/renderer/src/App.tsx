@@ -1,6 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import type { KeepAwakeState } from '@shared/types';
-import { CheckIcon, ErrorIcon, LogoMark, MoonIcon, PlayIcon, StopIcon, SunIcon, TrayIcon } from './components/icons';
+import { ErrorIcon, LogoMark, PlayIcon, StopIcon, TrayIcon } from './components/icons';
 import { useKeepAwake } from './hooks/useKeepAwake';
 import { formatClock, formatStart } from './lib/format';
 
@@ -24,31 +23,6 @@ const BIG_BUTTON =
   'flex h-16 items-center justify-center gap-2.5 rounded-xl text-lg font-bold tracking-wide text-white ' +
   'shadow-sm transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-35 disabled:shadow-none';
 
-/** What Windows' sleep is doing, in words, with the detail behind it. */
-function sleepStatus(state: KeepAwakeState): { title: string; detail: string; blocked: boolean } {
-  if (state.active) {
-    return {
-      title: 'Sleep blocked by this app',
-      detail:
-        'ES_CONTINUOUS | ES_SYSTEM_REQUIRED is set, so Windows will not sleep on its own. ' +
-        'No input is simulated, and the display can still turn off and lock.',
-      blocked: true
-    };
-  }
-  if (state.systemSleepBlocked) {
-    return {
-      title: 'Normal power settings',
-      detail: 'This app is not holding anything. Another program is currently keeping Windows awake.',
-      blocked: false
-    };
-  }
-  return {
-    title: 'Normal power settings',
-    detail: 'Windows sleeps according to your power settings.',
-    blocked: false
-  };
-}
-
 export default function App() {
   const { state, fatal, busy, start, stop, hideToTray } = useKeepAwake();
   const active = state?.active ?? false;
@@ -68,8 +42,12 @@ export default function App() {
   if (!state) return <Centered>Loading…</Centered>;
 
   const elapsed = active && state.startedAt !== null ? now - state.startedAt : 0;
-  const sleep = sleepStatus(state);
-  const confirmed = active && state.systemSleepBlocked === true;
+  const caption = active
+    ? 'PC and screen stay on until you press STOP.'
+    : state.available
+      ? 'Normal power settings. Press START to keep the PC and screen on.'
+      : 'Keep awake is not available on this PC.';
+  const started = active && state.startedAt !== null ? `Started ${formatStart(state.startedAt, now)}` : null;
 
   return (
     <div className="flex h-full flex-col">
@@ -89,88 +67,65 @@ export default function App() {
         </button>
       </header>
 
-      <main className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-4 pt-4 pb-3">
-        <section className="rounded-2xl border border-line bg-surface px-5 pt-4 pb-4 text-center">
-          <div className="flex justify-center">
+      <main className="flex min-h-0 flex-1 flex-col overflow-y-auto px-4 py-4">
+        <div className="my-auto flex flex-col gap-4">
+          <section className="text-center">
             <span
               role="status"
-              className={`inline-flex items-center gap-2 rounded-full px-3 py-1 text-[13px] font-semibold ${
+              className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-sm font-semibold ${
                 active ? 'bg-good-soft text-ink' : 'bg-raised text-ink-2'
               }`}
             >
               <span className={`size-2.5 rounded-full ${active ? 'bg-good' : 'bg-idle'}`} />
               {active ? 'Active' : 'Stopped'}
             </span>
-          </div>
-          {/* Tabular figures: the value changes every second and must not jitter. */}
-          <div
-            role="timer"
-            aria-label="Session duration"
-            className={`mt-3 text-[54px] leading-none font-semibold tracking-tight tabular-nums ${
-              active ? 'text-ink' : 'text-ink-2/50'
-            }`}
-          >
-            {formatClock(elapsed)}
-          </div>
-          <p className="mt-2.5 text-[13px] text-ink-2">
-            {active && state.startedAt !== null
-              ? `Started ${formatStart(state.startedAt, now)}`
-              : state.available
-                ? 'Press START to keep Windows awake.'
-                : 'Keep awake is not available on this PC.'}
-          </p>
-        </section>
-
-        <div className="grid grid-cols-2 gap-3">
-          <button
-            type="button"
-            className={`${BIG_BUTTON} bg-start enabled:hover:bg-start-hover`}
-            disabled={active || busy || !state.available}
-            onClick={start}
-          >
-            <PlayIcon size={20} />
-            START
-          </button>
-          <button
-            type="button"
-            className={`${BIG_BUTTON} bg-stop enabled:hover:bg-stop-hover`}
-            disabled={!active || busy}
-            onClick={stop}
-          >
-            <StopIcon size={20} />
-            STOP
-          </button>
-        </div>
-
-        {state.error && (
-          <div role="alert" className="flex items-start gap-2.5 rounded-xl border border-error-line bg-error-soft px-3.5 py-2.5 text-[12.5px] leading-snug">
-            <ErrorIcon size={18} className="mt-px shrink-0 text-error" />
-            <p className="min-w-0 select-text">{state.error}</p>
-          </div>
-        )}
-
-        <section className="rounded-2xl border border-line bg-surface px-4 py-3.5">
-          <h2 className="text-xs font-medium text-ink-2">Windows awake status</h2>
-          <div className="mt-2 flex items-start gap-3">
-            <span
-              className={`flex size-9 shrink-0 items-center justify-center rounded-lg ${
-                sleep.blocked ? 'bg-good-soft text-good' : 'bg-raised text-ink-2'
+            {/* Tabular figures: the value changes every second and must not jitter. */}
+            <div
+              role="timer"
+              aria-label="Session duration"
+              className={`mt-4 text-[58px] leading-none font-semibold tracking-tight tabular-nums ${
+                active ? 'text-ink' : 'text-ink-2/50'
               }`}
             >
-              {sleep.blocked ? <SunIcon size={18} /> : <MoonIcon size={18} />}
-            </span>
-            <div className="min-w-0">
-              <div className="text-sm font-semibold">{sleep.title}</div>
-              <p className="mt-0.5 text-xs leading-relaxed text-ink-2">{sleep.detail}</p>
-              {confirmed && (
-                <p className="mt-1.5 flex items-center gap-1.5 text-xs text-ink-2">
-                  <CheckIcon size={14} className="text-good" />
-                  Windows reports that system sleep is blocked.
-                </p>
-              )}
+              {formatClock(elapsed)}
             </div>
+            <p className="mx-auto mt-3 max-w-[320px] text-[13px] leading-snug text-ink-2">
+              {caption}
+              {started && <span className="mt-0.5 block tabular-nums">{started}</span>}
+            </p>
+          </section>
+
+          <div className="grid grid-cols-2 gap-3">
+            <button
+              type="button"
+              className={`${BIG_BUTTON} bg-start enabled:hover:bg-start-hover`}
+              disabled={active || busy || !state.available}
+              onClick={start}
+            >
+              <PlayIcon size={20} />
+              START
+            </button>
+            <button
+              type="button"
+              className={`${BIG_BUTTON} bg-stop enabled:hover:bg-stop-hover`}
+              disabled={!active || busy}
+              onClick={stop}
+            >
+              <StopIcon size={20} />
+              STOP
+            </button>
           </div>
-        </section>
+
+          {state.error && (
+            <div
+              role="alert"
+              className="flex items-start gap-2.5 rounded-xl border border-error-line bg-error-soft px-3.5 py-2.5 text-[12.5px] leading-snug"
+            >
+              <ErrorIcon size={18} className="mt-px shrink-0 text-error" />
+              <p className="min-w-0 select-text">{state.error}</p>
+            </div>
+          )}
+        </div>
       </main>
 
       <footer className="shrink-0 border-t border-line px-4 py-2.5 text-[11.5px] leading-relaxed text-ink-2">

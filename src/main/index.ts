@@ -57,7 +57,7 @@ function createWindow(): BrowserWindow {
   const workArea = screen.getPrimaryDisplay().workAreaSize;
   const created = new BrowserWindow({
     width: Math.min(420, workArea.width),
-    height: Math.min(580, workArea.height),
+    height: Math.min(480, workArea.height),
     useContentSize: true,
     resizable: false,
     maximizable: false,
@@ -130,7 +130,7 @@ function startSession(): KeepAwakeState {
   }
   tray?.notify(
     'Keep-awake session started',
-    'Windows will not go to sleep on its own until you stop the session. The app keeps running in the system tray.'
+    'Your PC and screen will stay on until you press STOP. The app keeps running in the system tray.'
   );
   // The confirmation above already says where the app went, so no second hint.
   trayHintShown = true;
@@ -148,7 +148,7 @@ function stopSession(): KeepAwakeState {
   } else {
     tray?.notify(
       'Keep-awake session stopped',
-      `It ran for ${durationLabel(Date.now() - startedAt)}. Windows sleeps normally again.`
+      `It ran for ${durationLabel(Date.now() - startedAt)}. Your normal power settings apply again.`
     );
   }
   return state;
@@ -230,7 +230,7 @@ if (!app.requestSingleInstanceLock()) {
       const wasActive = session?.active ?? false;
       session?.shutdown();
       session?.fail(
-        `An unexpected error occurred${wasActive ? ', so keep awake was stopped and Windows sleeps normally again' : ''}: ${messageOf(error)}`
+        `An unexpected error occurred${wasActive ? ', so keep awake was stopped and your normal power settings apply again' : ''}: ${messageOf(error)}`
       );
       if (wasActive) tray?.notify('Keep awake was stopped', 'An unexpected error occurred. Open the app for details.', 'error');
       showWindow();

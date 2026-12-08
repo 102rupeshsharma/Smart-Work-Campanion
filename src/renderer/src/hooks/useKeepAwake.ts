@@ -2,8 +2,6 @@ import { useCallback, useEffect, useState } from 'react';
 import type { CompanionApi, KeepAwakeState } from '@shared/types';
 import { messageOf } from '@/lib/format';
 
-/** How often Windows' own power state is re-read while the window is on screen. */
-const REFRESH_MS = 10_000;
 const NO_BRIDGE = 'The connection to the app is unavailable. Please restart Smart Work Companion.';
 
 export interface KeepAwake {
@@ -19,8 +17,8 @@ export interface KeepAwake {
 }
 
 /**
- * The window's connection to the main process. The main process owns the session;
- * this hook only mirrors its state and forwards the two commands.
+ * The window's connection to the main process. The main process owns the session and
+ * pushes every change; this hook only mirrors that state and forwards the commands.
  */
 export function useKeepAwake(): KeepAwake {
   const api = window.companion;
@@ -31,28 +29,18 @@ export function useKeepAwake(): KeepAwake {
   useEffect(() => {
     if (!api) return;
     let cancelled = false;
-    const refresh = (): void => {
-      api
-        .getState()
-        .then((next) => {
-          if (!cancelled) setState(next);
-        })
-        .catch((error: unknown) => {
-          if (!cancelled) setFatal(messageOf(error, 'The app state could not be read.'));
-        });
-    };
-
-    refresh();
+    api
+      .getState()
+      .then((next) => {
+        if (!cancelled) setState(next);
+      })
+      .catch((error: unknown) => {
+        if (!cancelled) setFatal(messageOf(error, 'The app state could not be read.'));
+      });
     const unsubscribe = api.onState(setState);
-    const timer = window.setInterval(() => {
-      if (document.visibilityState === 'visible') refresh();
-    }, REFRESH_MS);
-    window.addEventListener('focus', refresh);
     return () => {
       cancelled = true;
       unsubscribe();
-      window.clearInterval(timer);
-      window.removeEventListener('focus', refresh);
     };
   }, [api]);
 
