@@ -1,64 +1,56 @@
 @import 'tailwindcss';
 
 /*
- * Colour roles. Components are written against these names, so light and dark are
- * swapped here and nowhere else. The three "series" colours and the status colours
- * were checked for colour-blind separation and contrast on both surfaces.
+ * Colour roles. Components use these names, so light and dark are swapped here and
+ * nowhere else. Button colours keep white text above 4.5:1 contrast in both themes.
  */
 :root {
   color-scheme: light;
-  --bg: #f4f5f7;
+  --bg: #f5f6f8;
   --surface: #ffffff;
-  --raised: #f1f2f5;
-  --line: #e4e6eb;
-  --line-strong: #cfd2d9;
-  --ink: #191919;
-  --ink-2: #666666;
+  --raised: #f0f1f4;
+  --line: #e3e5ea;
+  --ink: #17181b;
+  --ink-2: #5f636b;
 
+  --start: #15803d;
+  --start-hover: #166534;
+  --stop: #dc2626;
+  --stop-hover: #b91c1c;
+
+  --good: #16a34a;
+  --good-soft: #dcfce7;
+  --idle: #9ca3af;
+  --warn: #b45309;
+  --error: #dc2626;
+  --error-soft: #fef2f2;
+  --error-line: #fecaca;
   --accent: #6a4ce2;
-  --accent-solid: #6a4ce2;
-  --accent-hover: #5b3dd3;
-  --accent-soft: #e6e1fa;
-  --switch-off: #c5c8d0;
-
-  /* Awake meter: fill plus a lighter step of the same hue for its track. */
-  --awake: #6a4ce2;
-  --awake-track: #e6e1fa;
-
-  /* Activity parts. The colour follows the part, never its size. */
-  --series-active: #257de0;
-  --series-idle: #f47230;
-  --series-asleep: #00b894;
-
-  /* Reserved for state, always shown with an icon or a label. */
-  --status-good: #0aac23;
-  --status-warning: #fbb315;
-  --status-critical: #dc3c3d;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --bg: #0e0f12;
-    --surface: #17191e;
-    --raised: #1f2228;
-    --line: #2a2d35;
-    --line-strong: #3d414c;
-    --ink: #efefef;
-    --ink-2: #9c9c9c;
+    --bg: #111214;
+    --surface: #1a1c20;
+    --raised: #23262b;
+    --line: #2d3036;
+    --ink: #eeeff1;
+    --ink-2: #a1a5ad;
 
+    --start: #15803d;
+    --start-hover: #18913f;
+    --stop: #dc2626;
+    --stop-hover: #e43b3b;
+
+    --good: #22c55e;
+    --good-soft: #14321f;
+    --idle: #6b7280;
+    --warn: #f59e0b;
+    --error: #f87171;
+    --error-soft: #2a1616;
+    --error-line: #5b2424;
     --accent: #a99bf5;
-    --accent-solid: #7458e8;
-    --accent-hover: #8369f0;
-    --accent-soft: #2d2852;
-    --switch-off: #454955;
-
-    --awake: #9887ef;
-    --awake-track: #2d2852;
-
-    --series-active: #338ced;
-    --series-idle: #e76624;
-    --series-asleep: #00a888;
   }
 }
 
@@ -71,22 +63,20 @@
   --color-surface: var(--surface);
   --color-raised: var(--raised);
   --color-line: var(--line);
-  --color-line-strong: var(--line-strong);
   --color-ink: var(--ink);
   --color-ink-2: var(--ink-2);
+  --color-start: var(--start);
+  --color-start-hover: var(--start-hover);
+  --color-stop: var(--stop);
+  --color-stop-hover: var(--stop-hover);
+  --color-good: var(--good);
+  --color-good-soft: var(--good-soft);
+  --color-idle: var(--idle);
+  --color-warn: var(--warn);
+  --color-error: var(--error);
+  --color-error-soft: var(--error-soft);
+  --color-error-line: var(--error-line);
   --color-accent: var(--accent);
-  --color-accent-solid: var(--accent-solid);
-  --color-accent-hover: var(--accent-hover);
-  --color-accent-soft: var(--accent-soft);
-  --color-switch-off: var(--switch-off);
-  --color-awake: var(--awake);
-  --color-awake-track: var(--awake-track);
-  --color-series-active: var(--series-active);
-  --color-series-idle: var(--series-idle);
-  --color-series-asleep: var(--series-asleep);
-  --color-good: var(--status-good);
-  --color-warning: var(--status-warning);
-  --color-critical: var(--status-critical);
 }
 
 @layer base {
@@ -103,18 +93,11 @@
     font-size: 14px;
     line-height: 1.45;
     -webkit-font-smoothing: antialiased;
-    /* It is an app window, not a document: only form fields are selectable. */
+    /* It is an app window, not a document. */
     user-select: none;
   }
 
-  input,
-  textarea {
-    user-select: text;
-  }
-
-  button:not(:disabled),
-  [role='tab'],
-  label:has(input:not(:disabled)) {
+  button:not(:disabled) {
     cursor: pointer;
   }
 
@@ -123,20 +106,16 @@
     outline-offset: 2px;
   }
 
+  /* Only appears if a long error message makes the content taller than the window. */
   ::-webkit-scrollbar {
-    width: 12px;
-    height: 12px;
+    width: 10px;
   }
 
   ::-webkit-scrollbar-thumb {
-    border: 4px solid transparent;
+    border: 3px solid transparent;
     border-radius: 999px;
-    background: var(--line-strong);
+    background: var(--line);
     background-clip: content-box;
-  }
-
-  ::-webkit-scrollbar-corner {
-    background: transparent;
   }
 }
 
