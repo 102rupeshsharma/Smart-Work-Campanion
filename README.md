@@ -18,6 +18,11 @@ run for 8, 12 or more hours.
   [What it does, and what it doesn't](#what-it-does-and-what-it-doesnt)).
 - **Private.** No account, no internet connection, no data files.
 
+<p align="center">
+  <a href="https://github.com/102rupeshsharma/Smart-Work-Campanion/releases/download/v3.1.0/Smart-Work-Companion-Setup-3.1.0.exe"><b>⬇ Download Smart-Work-Companion-Setup-3.1.0.exe</b></a><br>
+  <sub>Windows 10 / 11, 64-bit · about 110 MB · <a href="#install">installation steps</a></sub>
+</p>
+
 ---
 
 ## Contents
@@ -35,24 +40,24 @@ run for 8, 12 or more hours.
 
 **You need:** Windows 10 or 11, 64-bit. No administrator rights.
 
-### 1. Get the installer
+### 1. Download the installer
 
-The installer is a single file: **`Smart-Work-Companion-Setup-3.1.0.exe`** (about 110 MB).
+**[Download Smart-Work-Companion-Setup-3.1.0.exe](https://github.com/102rupeshsharma/Smart-Work-Campanion/releases/download/v3.1.0/Smart-Work-Companion-Setup-3.1.0.exe)** (about 110 MB)
 
-| Where you are | Where to find it |
-| --- | --- |
-| On the PC where this project was built | In this project's `release` folder: [`release/Smart-Work-Companion-Setup-3.1.0.exe`](release/Smart-Work-Companion-Setup-3.1.0.exe) |
-| On GitHub | On the repository's **Releases** page, if it has been published there |
-| Anywhere else | Build it yourself in a few minutes: see [Build from source](#build-from-source) |
+The link downloads the file straight away. It is also listed, with every other version,
+on the repository's [Releases page](https://github.com/102rupeshsharma/Smart-Work-Campanion/releases).
 
-The installer is not stored in the repository itself: it is larger than the 100 MB per
-file that GitHub accepts, so `release/` is excluded from git.
+The installer is attached to the release rather than stored in the repository itself,
+because it is larger than the 100 MB per file that GitHub accepts. If you build the app
+yourself (see [Build from source](#build-from-source)), it is written to
+`releaseSmart-Work-Companion-Setup-3.1.0.exe`.
 
 ### 2. Run it
 
-1. Double-click **`Smart-Work-Companion-Setup-3.1.0.exe`**.
+1. Open the downloaded **`Smart-Work-Companion-Setup-3.1.0.exe`** (in your Downloads folder).
 2. Windows may show **"Windows protected your PC"**. This happens because the installer
-   is not code-signed. Click **More info**, then **Run anyway**.
+   is not code-signed. Click **More info**, then **Run anyway**. (Your browser may also
+   ask whether to keep the file; choose **Keep**.)
 3. If the installer asks who to install for, choose **Only for me**. That needs no
    administrator rights.
 4. Keep the suggested folder, or choose another, and click **Install**.
@@ -209,12 +214,18 @@ The version number in the file name comes from `version` in `package.json`.
   the warning for other people, sign it with a code-signing certificate (see the
   electron-builder documentation on code signing).
 
-### Share the installer on GitHub
+### Publish a new version
 
-Because the file is too big to commit, attach it to a GitHub Release instead: on the
-repository page open **Releases → Draft a new release**, create a tag such as `v3.1.0`,
-drag `Smart-Work-Companion-Setup-3.1.0.exe` into the assets box, and publish. People
-can then download it from the Releases page.
+The installer is too big to commit, so each version is attached to a GitHub Release.
+After raising `version` in `package.json` and running `npm run dist`:
+
+```powershell
+gh release create v3.2.0 releaseSmart-Work-Companion-Setup-3.2.0.exe --title "Smart Work Companion 3.2.0"
+```
+
+(or, on the repository page, **Releases → Draft a new release**, then drag the `.exe`
+into the assets box). Its direct download link is then
+`https://github.com/102rupeshsharma/Smart-Work-Campanion/releases/download/v3.2.0/Smart-Work-Companion-Setup-3.2.0.exe`.
 
 ### Scripts
 
